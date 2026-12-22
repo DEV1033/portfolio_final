@@ -8,23 +8,56 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-  <meta name="theme-color" content="#090909">
+  <meta name="theme-color" content="#fafafa">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Manrope:wght@600;700&family=Pixelify+Sans:wght@400;600&family=Silkscreen&family=VT323&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@600&family=Nunito:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Manrope:wght@600;700&family=Pixelify+Sans:wght@400;600&family=Silkscreen&family=VT323&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@600&family=Nunito:wght@800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/media/dev-avatar.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/pixel-ui.css">
   <link rel="stylesheet" href="css/normal.css">
   <link rel="stylesheet" href="css/polaroid.css">
+  <link rel="stylesheet" href="css/dashboard.css">
 </head>
-<body>
+<body class="dash">
+  <div class="shell">
+    <!-- dashboard sidebar: profile, section list (js/dashboard.js), progress, sound, mode switch -->
+    <aside class="side" id="side" aria-label="Sidebar">
+      <div class="side-head">
+        <a class="side-id" href="#main" data-top>
+          <img src="assets/media/dev-avatar.webp" alt="" width="40" height="40">
+          <span class="t"><b>Dev Chaudhary</b><small>Product designer</small></span>
+        </a>
+        <button class="side-collapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar  [">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M7.5 3.5v13M12.5 8l-2 2 2 2"/></svg>
+        </button>
+      </div>
+      <p class="side-cap t">Sections</p>
+      <nav class="side-nav" aria-label="Sections"></nav>
+      <div class="side-foot">
+        <div class="side-progress" title="How far you've scrolled">
+          <span class="t">Read</span><b id="read-pct">0%</b>
+          <i><em id="read-bar"></em></i>
+        </div>
+        <button class="side-btn" type="button" id="sound-btn" aria-pressed="true" title="Sound  M">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3z"/><path class="on" d="M13.5 7a4 4 0 0 1 0 6M15.5 5a7 7 0 0 1 0 10"/><path class="off" d="M13.5 8l4 4M17.5 8l-4 4"/></svg>
+          <span class="t">Sound <em>on</em></span><kbd class="t">M</kbd>
+        </button>
+        <nav class="modes" aria-label="Portfolio mode">
+          <span class="on" aria-current="page"><i class="ico-page" aria-hidden="true">▤</i><span class="t">NORMAL</span></span>
+          <a href="game.html" title="Game mode"><i class="ico-hero" aria-hidden="true"></i><span class="t">GAME</span></a>
+        </nav>
+        <p class="side-keys t"><kbd>J</kbd><kbd>K</kbd> next / previous section</p>
+      </div>
+    </aside>
+    <div class="scrim" hidden></div>
+
+    <div class="pane">
   <div class="page">
     <header class="top">
       <a class="brand" href="index.html">DEV CHAUDHARY</a>
-      <nav class="modes" aria-label="Portfolio mode">
-        <span class="on" aria-current="page"><i class="ico-page" aria-hidden="true">▤</i>NORMAL MODE</span>
-        <a href="game.html"><i class="ico-hero" aria-hidden="true"></i>GAME MODE</a>
-      </nav>
+      <button class="menu-btn" type="button" aria-controls="side" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+      </button>
     </header>
 
     <main id="main">
@@ -55,6 +88,8 @@
       </div>
     </footer>
   </div>
+    </div>
+  </div>
 
   <!-- project pop-up: the same pixel sheet the game's panels use -->
   <div id="panel" class="modal" hidden>
@@ -68,8 +103,11 @@
   <script src="js/github.js"></script>
   <script src="js/panels.js"></script>
   <script src="js/normal.js"></script>
+  <script src="js/radar.js"></script>
+  <script src="js/experience.js"></script>
+  <script src="js/hang.js"></script>
   <script src="js/sounds.js"></script>
-  <script src="js/swarm.js"></script>
+  <script src="js/dashboard.js"></script>
   <script src="js/polaroid.js"></script>
   <!-- three.js for the 3D camera (falls back to the CSS camera if WebGL isn't available) -->
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>

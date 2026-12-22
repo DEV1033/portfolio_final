@@ -12,7 +12,10 @@
 
   const ctx = new AudioCtx();
   const out = ctx.createGain();
-  out.gain.value = 0.35;
+  const VOLUME = 0.35;
+  let muted = false;
+  try { muted = localStorage.getItem('normal-sound') === 'off'; } catch {}
+  out.gain.value = muted ? 0 : VOLUME;
   out.connect(ctx.destination);
 
   // builds a short sound from a noise snap and one decaying tone
@@ -39,8 +42,16 @@
     src.start();
   }
 
-  // js/swarm.js plays these for its cursors; nothing queues up while sound is still locked
-  window.NormalSounds = { play(name) { const b = { tick, press, release }[name]; if (b && ctx.state === 'running') play(b); } };
+  // js/dashboard.js uses muted / setMuted for the sidebar's sound switch
+  window.NormalSounds = {
+    play(name) { const b = { tick, press, release }[name]; if (b && !muted && ctx.state === 'running') play(b); },
+    get muted() { return muted; },
+    setMuted(v) {
+      muted = !!v;
+      out.gain.value = muted ? 0 : VOLUME;
+      try { localStorage.setItem('normal-sound', muted ? 'off' : 'on'); } catch {}
+    },
+  };
 
   const wake = () => { if (ctx.state === 'suspended') ctx.resume(); };
   addEventListener('keydown', wake, { capture: true, passive: true });

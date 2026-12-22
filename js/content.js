@@ -204,6 +204,9 @@ window.CONTENT = {
   normal: {
     photo: 'assets/media/dev-avatar.webp',
     headline: ['Dev Chaudhary.'],
+    role: 'Product designer',
+    // words the hero radar picks up as its sweep passes them (js/radar.js)
+    radar: ['AI Assisted Design', 'Creative Technologist', 'Design Thinking'],
     intro: [
       "I'm a self-taught product designer. I found design through frontend development in my 2nd year of college, when one question wouldn't leave me alone: how are these interfaces made?",
       "Since then I've designed apps, websites and internal tools for startups and Shopify merchants. These days I build the front-end too, with AI-assisted workflows.",
@@ -220,7 +223,6 @@ window.CONTENT = {
     work: [
       { panel: 'trustyy', caption: 'Shopify app revamp, Trustyy', tint: 'linear-gradient(135deg, #2a2114, #2a161e)' },
       { panel: 'gooddex', caption: 'AI candidate search, Goodex', tint: 'linear-gradient(135deg, #141c30, #16232f)' },
-      { screens: 'reading', caption: 'Clinic & check-in apps, VyanEx', tint: 'linear-gradient(135deg, #12261f, #152033)' },
     ],
     // tools grid: name → website for the logo
     tools: {
