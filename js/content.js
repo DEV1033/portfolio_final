@@ -205,8 +205,10 @@ window.CONTENT = {
     photo: 'assets/media/dev-avatar.webp',
     headline: ['Dev Chaudhary.'],
     role: 'Product designer',
-    // words the hero radar picks up as its sweep passes them (js/radar.js)
-    radar: ['AI Assisted Design', 'Creative Technologist', 'Design Thinking'],
+    // hero: **bold** = name, __text__ = underlined with a squiggle
+    heroTitle: 'An engineer turned into designer and loves building stuff.',
+    heroSub: "Hii, I am **Dev**. An engineer turned into __Product Designer__ and loves __designing experiences__. Currently exploring the line between __tech and design__ (tbh it's fun tho).",
+    place: 'india', tz: 'Asia/Kolkata',
     intro: [
       "I'm a self-taught product designer. I found design through frontend development in my 2nd year of college, when one question wouldn't leave me alone: how are these interfaces made?",
       "Since then I've designed apps, websites and internal tools for startups and Shopify merchants. These days I build the front-end too, with AI-assisted workflows.",
@@ -221,8 +223,19 @@ window.CONTENT = {
     },
     // recent work cards, in order. `panel` reuses that section's video + text.
     work: [
-      { panel: 'trustyy', caption: 'Shopify app revamp, Trustyy', tint: 'linear-gradient(135deg, #2a2114, #2a161e)' },
-      { panel: 'gooddex', caption: 'AI candidate search, Goodex', tint: 'linear-gradient(135deg, #141c30, #16232f)' },
+      { panel: 'trustyy', caption: 'Shopify app revamp, Trustyy', tint: 'linear-gradient(135deg, #2a2114, #2a161e)',
+        desc: "Redesigned the Trustyy Reviews Shopify app from the user's point of view, simplifying flows and removing friction.",
+        pills: ['Shopify App', '+22% Merchant Growth'] },
+      { panel: 'gooddex', caption: 'AI candidate search, Goodex', tint: 'linear-gradient(135deg, #141c30, #16232f)',
+        desc: 'Designed Goodex, an AI-powered candidate search that helps recruiters find the right talent in one sentence.',
+        pills: ['Internal Tool', '0 → 1'] },
+    ],
+    // playground clips, in order. The right side of each label shows `href` as "Visit" if there is one, else the year.
+    playground: [
+      { src: 'assets/media/normal/iphone16-focus.mp4', poster: 'assets/media/normal/iphone16-focus-poster.webp', name: 'Memory stamps', desc: 'Hold-to-delete on iPhone 16', year: '2026' },
+      { src: 'assets/media/motion-2.mp4', name: 'Subscription order', desc: 'Order details flow', year: '' },
+      { src: 'assets/media/motion-4.mp4', name: 'Trustyy app embed', desc: 'Toggling the rating widget', year: '' },
+      { src: 'assets/media/normal/labyrinth-balls.mp4', poster: 'assets/media/normal/labyrinth-balls-poster.webp', name: 'Labyrinth balls', desc: '3D wooden maze with rolling balls', year: '2026', href: 'https://put-the-balls.vercel.app/' },
     ],
     // tools grid: name → website for the logo
     tools: {

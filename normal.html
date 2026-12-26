@@ -11,12 +11,12 @@
   <meta name="theme-color" content="#fafafa">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Manrope:wght@600;700&family=Pixelify+Sans:wght@400;600&family=Silkscreen&family=VT323&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@600&family=Nunito:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Playfair+Display:wght@400..600&family=Geist:wght@300..700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Manrope:wght@600;700&family=Pixelify+Sans:wght@400;600&family=Silkscreen&family=VT323&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@600&family=Nunito:wght@800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/media/dev-avatar.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/pixel-ui.css">
   <link rel="stylesheet" href="css/normal.css">
   <link rel="stylesheet" href="css/polaroid.css">
-  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/dashboard.css?v=46">
 </head>
 <body class="dash">
   <div class="shell">
@@ -33,6 +33,14 @@
       </div>
       <p class="side-cap t">Sections</p>
       <nav class="side-nav" aria-label="Sections"></nav>
+      <hr class="side-rule">
+      <nav class="side-links" aria-label="Elsewhere">
+        <a href="https://www.linkedin.com/in/dev-chaudhary-7983a822a" target="_blank" rel="noopener">linkedin</a>
+        <a href="https://www.instagram.com/iamdc5203/" target="_blank" rel="noopener">instagram</a>
+        <a href="https://dribbble.com/DevChaudhary523" target="_blank" rel="noopener">dribbble</a>
+        <a href="https://github.com/DEV1033" target="_blank" rel="noopener">github</a>
+        <a href="resume.pdf" target="_blank" rel="noopener">resume</a>
+      </nav>
       <div class="side-foot">
         <div class="side-progress" title="How far you've scrolled">
           <span class="t">Read</span><b id="read-pct">0%</b>
@@ -65,7 +73,6 @@
     </main>
 
     <footer>
-      <div class="sep" aria-hidden="true"></div>
       <!-- Polaroid camera: visitors add a photo, a card prints out, and they peel it off to download (js/polaroid.js, js/polaroid3d.js) -->
       <section class="pol-wrap reveal" id="polaroid" aria-labelledby="pol-title">
         <h2 class="label" id="pol-title">LEAVE A POLAROID</h2>
@@ -81,7 +88,6 @@
         <div class="pol-stage" id="pol-stage"></div>
         <p class="pol-actions pol-hint" hidden>Grab the paper and pull it to tear it off.</p>
       </section>
-      <div class="sep" aria-hidden="true"></div>
       <div class="foot">
         <p>Designed &amp; built by Dev, with a little help from Claude.</p>
         <a class="pixel-btn" href="game.html">▶ Enter game mode</a>
@@ -99,11 +105,13 @@
     </div>
   </div>
 
-  <script src="js/content.js"></script>
+  <script src="js/content.js?v=47"></script>
   <script src="js/github.js"></script>
   <script src="js/panels.js"></script>
-  <script src="js/normal.js"></script>
-  <script src="js/radar.js"></script>
+  <script src="js/normal.js?v=45"></script>
+  <script src="js/playpop.js?v=45"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/ghdash.js"></script>
   <script src="js/experience.js"></script>
   <script src="js/hang.js"></script>
   <script src="js/sounds.js"></script>

@@ -28,127 +28,67 @@
 
   // ── hero ────────────────────────────────────────────────────────────────
   function hero() {
-    const intro = N.intro.map(p => `<p>${esc(p)}</p>`).join('');
-    const resume = sec('experience', 'links')?.items?.[0];
-    return `<div class="hero reveal">
-      <div class="hero-panel">
-        <div class="hero-text">
-          <img class="avatar" src="${esc(N.photo)}" alt="Dev Chaudhary" width="64" height="64" fetchpriority="high" decoding="async">
-          <h1>${N.headline.map(l => `<span>${esc(l)}</span>`).join('')}</h1>
-          <p class="hero-role">${esc(N.role || '')}</p>
-          <div class="intro">${intro}</div>
-          <div class="ctas">
-            <a class="pixel-btn hot" href="${esc(N.message.href)}" target="_blank" rel="noopener">✉ ${esc(N.message.label)}</a>
-            ${resume ? `<a class="pixel-btn" href="${esc(resume.href)}" target="_blank" rel="noopener">▤ Resume</a>` : ''}
-          </div>
-          ${(N.radar || []).length ? `<p class="sr-only">${N.radar.map(esc).join(' · ')}</p>` : ''}
-        </div>
-        <div class="radar" aria-hidden="true">
-          <div class="radar-disc"><div class="radar-sweep"></div></div>
-          <div class="radar-blips"></div>
-        </div>
+    const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<u>$1</u>');
+    return `<div class="hero">
+      <div class="hero-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="bp"></i><span class="hero-clouds">${'<b></b>'.repeat(8)}</span></div>
+      <div class="hero-bar">
+        <span class="hero-time" data-tz="${esc(N.tz || '')}"></span>
+        <span class="hero-right">${esc(N.place || '')}<button class="hero-sound" type="button" aria-label="Sound on or off" aria-pressed="true"><i></i><i></i><i></i><i></i><i></i></button></span>
       </div>
+      <div class="hero-main">
+        <h1>${esc(N.heroTitle)}</h1>
+        <p class="hero-sub">${rich(N.heroSub)}</p>
+        <a class="hero-cta" href="#work"><span class="txt">explore work</span></a>
+      </div>
+      <div class="hero-dash" id="gh-dash" data-user="${esc(C.github.username)}" aria-label="My GitHub activity"></div>
     </div>`;
   }
 
   // ── GitHub: live contribution calendar (data from js/github.js, shared with the game) ──
-  function github() {
-    const user = C.github.username;
-    const link = (sec('github', 'links')?.items || [])[0];
-    return section('GITHUB', `<p class="lede">${esc(C.github.subtitle || 'Open source & side projects')}. Live from my GitHub.</p>
-      <div class="gh" id="gh" aria-live="polite"><p class="gh-note">Loading contributions…</p></div>
-      ${link ? `<a class="pixel-btn more-btn" href="${esc(link.href)}" target="_blank" rel="noopener">⌥ ${esc(link.label)} · @${esc(user)}</a>` : ''}`, 'github');
-  }
-  function fillGitHub(gh) {
-    const box = document.getElementById('gh');
-    if (!box) return;
-    if (gh.status !== 'ok') { box.innerHTML = '<p class="gh-note">Couldn’t reach GitHub right now. The button below opens my profile.</p>'; return; }
-    const stats = [
-      ['📁', gh.repos ?? '—', 'public repos'],
-      ['🟩', gh.total, 'contributions (1y)'],
-      gh.streak ? ['🔥', gh.streak, 'day streak'] : ['📅', gh.activeDays, 'active days'],
-      ['⭐', gh.best ? gh.best.count : '—', 'on my best day'],
-    ].map(([i, v, l]) => `<div class="stat"><b><i>${i}</i>${esc(v)}</b><small>${esc(l)}</small></div>`).join('');
-    const fmt = d => new Date(d + 'T00:00:00Z').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-    const first = new Date(gh.days[0].date + 'T00:00:00Z').getUTCDay();
-    // month labels: a label over the first week column of each month
-    let months = '', lastMonth = -1;
-    gh.days.forEach((d, i) => {
-      const dt = new Date(d.date + 'T00:00:00Z'), col = Math.floor((i + first) / 7);
-      if (dt.getUTCDate() <= 7 && dt.getUTCDay() === 0 && dt.getUTCMonth() !== lastMonth) {
-        lastMonth = dt.getUTCMonth();
-        months += `<span style="grid-column:${col + 1}">${dt.toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' })}</span>`;
-      }
-    });
-    const cells = '<i class="pad"></i>'.repeat(first) + gh.days.map(d =>
-      `<i class="l${d.level}" title="${esc(`${d.count} contribution${d.count === 1 ? '' : 's'} on ${fmt(d.date)}`)}"></i>`).join('');
-    box.innerHTML = `<div class="stats four">${stats}</div>
-      <div class="gh-cal" tabindex="0" aria-label="${esc(`${gh.total} contributions in the last year`)}">
-        <div class="gh-months">${months}</div>
-        <div class="gh-grid">${cells}</div>
-      </div>
-      <div class="gh-legend">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div>`;
-    const cal = box.querySelector('.gh-cal');
-    cal.scrollLeft = cal.scrollWidth; // narrow screens: start at the most recent weeks
-  }
-
   // ── experience: "Role · Company" + "Mon YYYY — …" → logo | company | role | year ──
   // experience: a rising curve, oldest role on the left, each a milestone on the line
   function experience() {
+    // oldest first, so the card reads left to right like a collection
     const items = (sec('experience', 'timeline')?.items || []).slice().reverse();
     const resume = sec('experience', 'links')?.items?.[0];
-    const more = resume ? `<a class="pixel-btn more-btn" href="${esc(resume.href)}" target="_blank" rel="noopener">▤ Full resume (PDF)</a>` : '';
+    const more = resume ? `<a class="exp-cta" href="${esc(resume.href)}" target="_blank" rel="noopener">Full resume (PDF) <span aria-hidden="true">↗</span></a>` : '';
     if (!items.length) return section('EXPERIENCE', more);
-    // where each milestone sits: x across (%), y down (share of the chart's height)
-    const n = items.length;
-    // (a little uneven, so the climb doesn't look ruled)
-    const pts = items.map((_, i) => ({ x: 14 + (72 * i) / Math.max(1, n - 1), y: 0.86 - (0.5 * i) / Math.max(1, n - 1) + [0, 0.025, -0.02, 0.015][i % 4] }));
-    // a smooth line through the milestones (Catmull-Rom turned into curves), in a 1000 × 100 box
-    // between milestones the line levels off, then climbs, then levels off again, so it waves
-    const step = (a, b) => [{ x: a.x + (b.x - a.x) * 0.35, y: a.y + (b.y - a.y) * 0.12 }, { x: a.x + (b.x - a.x) * 0.68, y: a.y + (b.y - a.y) * 0.86 }];
-    const last = pts[n - 1];
-    const route = [{ x: 0, y: 0.97 }, ...step({ x: 0, y: 0.97 }, pts[0]), pts[0]];
-    for (let i = 1; i < n; i++) route.push(...step(pts[i - 1], pts[i]), pts[i]);
-    // past the last role: a small dip, then a gentle rise off the edge
-    route.push({ x: last.x + (100 - last.x) * 0.45, y: last.y + 0.03 }, { x: 100, y: Math.max(0.1, last.y - 0.07) });
-    const all = route.map(p => [p.x * 10, p.y * 100]);
-    const curve = off => all.map((p, i) => {
-      const q = p.map((v, k) => (k ? v + off : v));
-      if (!i) return `M${q[0]},${q[1]}`;
-      const p0 = all[Math.max(0, i - 2)], p1 = all[i - 1], p2 = p, p3 = all[Math.min(all.length - 1, i + 1)];
-      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6 + off];
-      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6 + off];
-      return `C${c1.map(v => v.toFixed(1))} ${c2.map(v => v.toFixed(1))} ${q[0]},${q[1].toFixed(1)}`;
-    }).join(' ');
-    const line = curve(0);
-    const milestones = items.map((it, i) => {
+    const tones = { GeeksforGeeks: '#2f8d46', Stealth: '#e07b1a', 'Goodspace AI': '#2f5bea', 'Easycomm Innovations': '#1d3580' };
+    const stamps = items.map((it, i) => {
       const [role, company = role] = it.what.split(' · ');
       const start = it.when.split('—')[0].trim();
-      return `<li class="exp-m" style="--x:${pts[i].x}%; --y:${pts[i].y}; --i:${i}" data-x="${pts[i].x * 10}">
-        <span class="exp-co">${logo(company, N.companies[company])}${esc(company)}</span>
-        <span class="exp-role">${esc(role)}</span>
-        <span class="exp-when">${esc(it.when)}</span>
-        <i class="exp-stem" aria-hidden="true"></i><i class="exp-dot" aria-hidden="true"></i>
-        <b class="exp-year">${esc(start)}</b>
+      const now = /now/i.test(it.when);
+      const [mon, yr] = start.split(' ');
+      const id = `pm${i}`;
+      // the postmark: a ring with the company round the top, the start date in the middle, and wavy cancel lines
+      const postmark = `<svg class="stamp-pm" viewBox="0 0 200 120" aria-hidden="true">
+          <defs><path id="${id}" d="M28,60 a32,32 0 1,1 64,0"/></defs>
+          <circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="37"/>
+          <text class="pm-arc"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${esc(company.split(' ')[0].toUpperCase())}</textPath></text>
+          <text class="pm-mon" x="60" y="64" text-anchor="middle">${esc((mon || '').toUpperCase())}</text>
+          <text class="pm-yr" x="60" y="82" text-anchor="middle">${esc(yr || '')}</text>
+          <path d="M108,42 q11,-7 22,0 t22,0 t22,0 t22,0 M108,60 q11,-7 22,0 t22,0 t22,0 t22,0 M108,78 q11,-7 22,0 t22,0 t22,0 t22,0"/>
+        </svg>`;
+      return `<li class="stamp${now ? ' now' : ''}" style="--tone:${tones[company] || colorFor(company)}; --i:${i}">
+        <div class="stamp-paper">
+          <div class="stamp-art">
+            <span class="stamp-val">${String(i + 1).padStart(2, '0')}</span>
+            <span class="stamp-country">INDIA</span>
+            <span class="stamp-logo">${logo(company, N.companies[company])}</span>
+            ${now ? '<span class="stamp-now">now</span>' : ''}
+          </div>
+          <div class="stamp-text">
+            <b class="stamp-co">${esc(company)}</b>
+            <span class="stamp-role">${esc(role)}</span>
+            <span class="stamp-when">${esc(it.when)}</span>
+          </div>
+        </div>
+        ${postmark}
       </li>`;
     }).join('');
-    return section('EXPERIENCE', `<div class="exp-chart">
+    return section('EXPERIENCE', `<div class="stamps">
       <h3 class="exp-title">Where I've worked so far</h3>
-      <svg class="exp-svg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="exp-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(34,150,92)" stop-opacity=".14"/><stop offset="1" stop-color="rgb(34,150,92)" stop-opacity="0"/></linearGradient>
-          <!-- js/experience.js widens this as the line draws, so the fill follows the line -->
-          <clipPath id="exp-clip"><rect class="exp-reveal" x="0" y="-10" width="1000" height="120"/></clipPath>
-        </defs>
-        <g clip-path="url(#exp-clip)">
-          <path class="exp-area" d="${line} L1000,100 L0,100 Z"/>
-          <path class="exp-echo" d="${curve(6)}"/>
-          <path class="exp-echo dashed" d="${curve(12)}"/>
-          <path class="exp-line" d="${line}"/>
-        </g>
-      </svg>
-      <span class="exp-comet" aria-hidden="true"></span>
-      <ol class="exp-list">${milestones}</ol>
+      <ol class="stamp-list">${stamps}</ol>
     </div>${more}`);
   }
 
@@ -158,26 +98,19 @@
   function work() {
     const cards = N.work.map(w => {
       if (w.panel) {
-        // a project card: media on top, then meta, name, summary, numbers or key points, and tags
+        // a project card: the video, then the title and a one-line summary, with a few pills on the right
         const c = C[w.panel];
         const v = sec(w.panel, 'video');
-        const stats = sec(w.panel, 'stats')?.items || [];
-        // when there are numbers, skip the opening sentence that already states them
-        const body = sec(w.panel, 'text')?.body || '';
-        const text = stats.length ? body.replace(/^[^.]*\.\s+/, '') : body;
-        const points = (sec(w.panel, 'list')?.items || []).slice(0, 3).map(p => p.split(/[:.]/)[0]);
-        const tags = sec(w.panel, 'tags')?.items || [];
         return `<article class="proj" data-open="${esc(w.panel)}" role="button" tabindex="0" aria-label="Open the ${esc(c.title)} case study">
-          <div class="proj-media" style="background:${w.tint}">
+          <div class="proj-media"><div class="proj-shot" style="background:${w.tint}">
             <video src="${esc(lite(v.src))}" poster="${esc(posterFor(v.src, v.poster))}" muted loop playsinline preload="none" data-autoplay aria-label="${esc(w.caption)}"></video>
-          </div>
+          </div></div>
           <div class="proj-body">
-            <p class="proj-meta">${esc(c.subtitle || '')}</p>
-            <h3>${esc(c.title)}</h3>
-            <p class="proj-desc">${esc(text)}</p>
-            ${stats.length ? `<div class="proj-stats">${stats.map(s => `<div><b>${esc(s.value)}</b><small>${esc(s.label)}</small></div>`).join('')}</div>`
-              : points.length ? `<ul class="proj-points">${points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
-            ${tags.length ? `<div class="proj-tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+            <div class="proj-text">
+              <h3>${esc(w.title || w.caption)}</h3>
+              <p class="proj-desc">${esc(w.desc || c.subtitle || '')}</p>
+            </div>
+            ${(w.pills || []).length ? `<div class="proj-pills">${w.pills.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
           </div>
         </article>`;
       }
@@ -192,17 +125,22 @@
         ${meta(w.screens, 'All designs')}
       </article>`;
     }).join('');
-    return section('RECENT WORK', `<div class="work">${cards}</div>`, 'work');
+    return `<section class="reveal" id="work"><h2 class="label">SELECTED WORKS</h2><p class="sec-lead">Products I've designed, from first sketch to shipped.</p><div class="work">${cards}</div></section>`;
   }
 
   // ── motion experiments ──
   function motion() {
-    const g = secs('reading', 'gallery').find(x => x.items.some(i => /\.mp4$/.test(i.src)));
-    if (!g) return '';
-    return section('MOTION EXPERIMENTS', `<p class="lede">Small interactions and motion studies, mostly made for fun.</p>
-      <div class="motion">${g.items.map(i => `<video src="${esc(lite(i.src))}" poster="${esc(posterFor(i.src))}" muted loop playsinline preload="none" data-autoplay></video>`).join('')}</div>`);
+    const clips = N.playground || [];
+    if (!clips.length) return '';
+    const items = clips.map(c => `<figure class="play">
+        <button class="play-media" type="button" aria-label="Open ${esc(c.name)} larger"><video src="${esc(lite(c.src))}" poster="${esc(c.poster || posterFor(c.src))}" muted loop playsinline preload="none" data-autoplay></video></button>
+        <figcaption><b>${esc(c.name)}</b><span class="play-desc">${esc(c.desc || '')}</span>${c.href
+          ? `<a class="play-end" href="${esc(c.href)}" target="_blank" rel="noopener">Visit</a>`
+          : `<span class="play-end">${esc(c.year || '')}</span>`}</figcaption>
+      </figure>`).join('');
+    return `<section class="reveal" id="playground"><h2 class="label">PLAYGROUND</h2><p class="sec-lead">Small interactions and motion studies, mostly made for fun.</p>
+      <div class="motion">${items}</div></section>`;
   }
-
   // ── kind words ──
   function kindWords() {
     const q = sec('ideas', 'quotes');
@@ -261,9 +199,8 @@
     return section('SAY HELLO', `<p class="lede">${esc(body)}</p><div class="rows">${rows}</div>`, 'contact');
   }
 
-  main.innerHTML = [hero(), github(), experience(), work(), motion(), kindWords(), running(), tools(), contact()].filter(Boolean).join('<div class="sep" aria-hidden="true"></div>');
-
-  window.GitHubData.load(window.GitHubData.create(C.github.username)).then(fillGitHub);
+  // sections follow one another with plain white space between them
+  main.innerHTML = hero() + [/* experience() is hidden for now */ work(), motion(), kindWords(), running(), tools(), contact()].filter(Boolean).join('');
 
   // ── pixel pop-up (js/panels.js builds it, css/pixel-ui.css styles it) ──────
   const panel = document.getElementById('panel');
