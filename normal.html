@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="sg-lock">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,10 +15,23 @@
   <link rel="preload" as="image" href="assets/media/dev-avatar.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/pixel-ui.css">
   <link rel="stylesheet" href="css/normal.css">
-  <link rel="stylesheet" href="css/polaroid.css">
-  <link rel="stylesheet" href="css/dashboard.css?v=50">
+  <link rel="stylesheet" href="css/dashboard.css?v=62">
 </head>
 <body class="dash">
+  <!-- sound welcome: in the page itself so it shows the moment the page paints; js/soundgate.js wires it up -->
+  <div class="sg" role="dialog" aria-modal="true" aria-labelledby="sg-title">
+    <div class="sg-card">
+      <div class="sg-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="sg-tag">SOUND</p>
+      <h2 id="sg-title">Better with sound</h2>
+      <p class="sg-text">This portfolio has a calm, ambient soundtrack. Turn it on for the full experience. Headphones make it even better.</p>
+      <div class="sg-actions">
+        <button class="sg-on" type="button" autofocus>Turn on sound</button>
+        <button class="sg-off" type="button">Continue without sound</button>
+      </div>
+      <p class="sg-note">You can switch it on or off any time from the bars at the top.</p>
+    </div>
+  </div>
   <div class="shell">
     <!-- dashboard sidebar: profile, section list (js/dashboard.js), progress, sound, mode switch -->
     <aside class="side" id="side" aria-label="Sidebar">
@@ -73,21 +86,6 @@
     </main>
 
     <footer>
-      <!-- Polaroid camera: visitors add a photo, a card prints out, and they peel it off to download (js/polaroid.js, js/polaroid3d.js) -->
-      <section class="pol-wrap reveal" id="polaroid" aria-labelledby="pol-title">
-        <h2 class="label" id="pol-title">LEAVE A POLAROID</h2>
-        <p class="lede">Add a photo, then press the red button on the camera. Your card prints out of the camera, ready to save.</p>
-        <form class="pol-form" autocomplete="off">
-          <div class="pol-photo">
-            <input type="file" id="pol-file" accept="image/*" hidden>
-            <button type="button" class="pixel-btn" id="pol-pick">＋ Add photo</button>
-            <img id="pol-thumb" alt="" hidden>
-            <small>Your photo stays in your browser. Nothing is uploaded.</small>
-          </div>
-        </form>
-        <div class="pol-stage" id="pol-stage"></div>
-        <p class="pol-actions pol-hint" hidden>Grab the paper and pull it to tear it off.</p>
-      </section>
       <div class="foot">
         <p>Designed &amp; built by Dev, with a little help from Claude.</p>
         <a class="pixel-btn" href="game.html">▶ Enter game mode</a>
@@ -105,20 +103,19 @@
     </div>
   </div>
 
-  <script src="js/content.js?v=47"></script>
+  <script src="js/content.js?v=64"></script>
   <script src="js/github.js"></script>
   <script src="js/panels.js"></script>
-  <script src="js/normal.js?v=45"></script>
+  <script src="js/normal.js?v=63"></script>
   <script src="js/playpop.js?v=45"></script>
-  <script src="js/hero.js?v=50"></script>
+  <script src="js/hero.js?v=53"></script>
   <script src="js/ghdash.js"></script>
   <script src="js/experience.js"></script>
   <script src="js/hang.js"></script>
-  <script src="js/sounds.js"></script>
+  <!-- background ambience (the old scroll/click sounds, js/sounds.js, are switched off) -->
+  <script src="js/ambient.js?v=60"></script>
   <script src="js/dashboard.js"></script>
-  <script src="js/polaroid.js"></script>
-  <!-- three.js for the 3D camera (falls back to the CSS camera if WebGL isn't available) -->
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
-  <script src="js/polaroid3d.js"></script>
+  <script src="js/reticle.js?v=58"></script>
+  <script src="js/soundgate.js?v=62"></script>
 </body>
 </html>

@@ -36,11 +36,11 @@
   const btn = hero.querySelector('.hero-sound');
   const side = document.getElementById('sound-btn');
   const sync = () => btn.setAttribute('aria-pressed', side ? side.getAttribute('aria-pressed') : 'false');
-  if (side) {
+  if (btn && side) {
     btn.addEventListener('click', () => side.click());
     new MutationObserver(sync).observe(side, { attributes: true, attributeFilter: ['aria-pressed'] });
     sync();
-  } else btn.hidden = true;
+  } else if (btn) btn.hidden = true;
 
   // ── phones and tablets: the menu button sits beside the sound bars, as a plain white icon ──
   const menu = document.querySelector('.menu-btn');

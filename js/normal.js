@@ -33,7 +33,7 @@
       <div class="hero-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="bp"></i><span class="hero-clouds">${'<b></b>'.repeat(8)}</span></div>
       <div class="hero-bar">
         <span class="hero-time" data-tz="${esc(N.tz || '')}"></span>
-        <span class="hero-right">${esc(N.place || '')}<button class="hero-sound" type="button" aria-label="Sound on or off" aria-pressed="true"><i></i><i></i><i></i><i></i><i></i></button></span>
+        <span class="hero-right">${esc(N.place || '')}<button class="hero-sound" type="button" aria-label="Background sound on or off" aria-pressed="true"><i></i><i></i><i></i><i></i><i></i></button></span>
       </div>
       <div class="hero-main">
         <h1>${esc(N.heroTitle)}</h1>
@@ -200,7 +200,7 @@
   }
 
   // sections follow one another with plain white space between them
-  main.innerHTML = hero() + [/* experience() is hidden for now */ work(), motion(), kindWords(), running(), tools(), contact()].filter(Boolean).join('');
+  main.innerHTML = hero() + [/* experience() is hidden for now */ work(), motion(), kindWords(), /* running() is hidden for now */ tools(), contact()].filter(Boolean).join('');
 
   // ── pixel pop-up (js/panels.js builds it, css/pixel-ui.css styles it) ──────
   const panel = document.getElementById('panel');

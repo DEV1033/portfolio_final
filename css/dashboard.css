@@ -150,6 +150,9 @@
   .hero-bar { font-size: 13.5px; }
   .hero-cta { margin-top: 32px; }
   .dash .hero h1 { font-size: 24px; line-height: 1.25; }
+  .hero-dash { display: none; }  /* no GitHub dashboard on phones */
+  .dash .hero { padding-bottom: 170px; }  /* room for the clouds below the button */
+  .hero-clouds { height: 190px; }
 }
 
 /* ── hero dashboard: my GitHub as a SaaS app screenshot (js/ghdash.js) ── */
@@ -538,3 +541,72 @@ html.lb-on, html.lb-on body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .hang-item > .hang-swing { opacity: 1; translate: none; transition: none; }
 }
+
+/* the welcome screen that asks to turn the sound on (js/soundgate.js) */
+html.sg-lock, html.sg-lock body { overflow: hidden; }
+.sg { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; padding: 20px; font-family: 'Geist', system-ui, sans-serif;
+  background: radial-gradient(60% 50% at 50% 45%, rgba(30, 80, 200, .55), transparent 70%), rgba(4, 14, 44, .82);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.sg-card { width: min(440px, 100%); padding: 36px 32px 28px; text-align: center; color: #fff;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+  will-change: transform, opacity, filter; }
+.sg { animation: sg-dim .35s ease-out both; }
+.sg-card { animation: sg-pop .5s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes sg-dim { from { opacity: 0; } }
+@keyframes sg-pop { from { opacity: 0; transform: translateY(18px) scale(.95); } }
+.sg-eq { display: flex; justify-content: center; align-items: center; gap: 5px; height: 44px; margin-bottom: 18px; }
+.sg-eq i { width: 4px; height: 100%; background: #fff; transform-origin: center; animation: sg-eq 1.1s ease-in-out infinite; }
+.sg-eq i:nth-child(1) { animation-delay: -.9s; } .sg-eq i:nth-child(2) { animation-delay: -.3s; } .sg-eq i:nth-child(3) { animation-delay: -.6s; }
+.sg-eq i:nth-child(4) { animation-delay: -.1s; } .sg-eq i:nth-child(5) { animation-delay: -.75s; } .sg-eq i:nth-child(6) { animation-delay: -.45s; } .sg-eq i:nth-child(7) { animation-delay: -.2s; }
+@keyframes sg-eq { 0%, 100% { transform: scaleY(.18); } 50% { transform: scaleY(1); } }
+.sg-tag { display: inline-block; margin: 0 0 14px; padding: 6px 10px; background: rgba(255, 255, 255, .12); font: 600 12px/1.2 var(--body); letter-spacing: .1em; color: rgba(255, 255, 255, .8); }
+.sg h2 { margin: 0 0 12px; font: 400 32px/1.15 'Playfair Display', Georgia, serif; letter-spacing: -.01em; }
+.sg-text { margin: 0 auto 26px; max-width: 34ch; font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, .72); }
+.sg-actions { display: grid; gap: 10px; }
+.sg-on, .sg-off { height: 50px; border: 0; font: 500 16px/1 'Geist', system-ui, sans-serif; transition: background .2s, color .2s, transform .2s; }
+.sg-on { background: #fff; color: #061a4d; }
+.sg-on:hover { background: #eaf2ff; transform: translateY(-1px); }
+.sg-off { background: none; color: rgba(255, 255, 255, .72); }
+.sg-off:hover { color: #fff; }
+.sg-on:focus-visible, .sg-off:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.sg-note { margin: 16px 0 0; font-size: 13px; color: rgba(255, 255, 255, .5); }
+/* step two: a hint under the hero's sound bars */
+.sg-tip { position: absolute; z-index: 60; padding: 10px 14px; background: #fff; color: #061a4d; font: 500 14px/1.3 'Geist', system-ui, sans-serif; white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(4, 14, 44, .3); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; pointer-events: none; }
+.sg-tip.in { opacity: 1; transform: none; }
+.sg-tip::before { content: ''; position: absolute; top: -6px; left: calc(var(--arrow, 50%) - 6px); width: 12px; height: 12px; background: #fff; transform: rotate(45deg); }
+.hero-sound.sg-ping { box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); animation: sg-ping 1.4s ease-out 3; }
+@keyframes sg-ping { to { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .sg-tip { transition: none; }
+  .sg, .sg-card { animation: none; }
+  .sg-eq i, .hero-sound.sg-ping { animation: none; }
+  .sg-eq i { transform: scaleY(.6); }
+}
+
+/* the cursor: a robotic targeting reticle (js/reticle.js); the plain crosshair is the fallback
+   for touch screens' paired mice and before the script runs */
+body.dash, body.dash *, .lb, .lb * { cursor: crosshair !important; }
+body.dash.rt-on, body.dash.rt-on *, body.dash.rt-on .lb, body.dash.rt-on .lb * { cursor: none !important; }
+body.dash input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), body.dash textarea, body.dash [contenteditable="true"] { cursor: text !important; }
+.rt { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; color: #fff; mix-blend-mode: difference; opacity: 0; transition: opacity .2s; }
+.rt.show { opacity: 1; }
+.rt.text { opacity: 0; }
+.rt-aim, .rt-box, .rt-read { position: absolute; left: 0; top: 0; will-change: transform; }
+.rt-dot { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; transition: transform .15s; }
+.rt.fire .rt-dot { transform: scale(1.9); }
+/* hairlines with a gap in the middle */
+.rt-h, .rt-v { position: absolute; transition: opacity .2s; }
+.rt-h { left: -13px; top: -.5px; width: 26px; height: 1px; background: linear-gradient(to right, currentColor 0 9px, transparent 9px 17px, currentColor 17px); }
+.rt-v { left: -.5px; top: -13px; width: 1px; height: 26px; background: linear-gradient(to bottom, currentColor 0 9px, transparent 9px 17px, currentColor 17px); }
+.rt.lock .rt-h, .rt.lock .rt-v { opacity: .35; }
+/* four corner brackets */
+.rt-box { translate: -50% -50%; }
+.rt-box i { position: absolute; width: 7px; height: 7px; border: 0 solid currentColor; transition: width .2s, height .2s; }
+.rt-box i:nth-child(1) { left: 0; top: 0; border-width: 1.5px 0 0 1.5px; }
+.rt-box i:nth-child(2) { right: 0; top: 0; border-width: 1.5px 1.5px 0 0; }
+.rt-box i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1.5px 1.5px; }
+.rt-box i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1.5px 1.5px 0; }
+.rt.lock .rt-box i { width: 10px; height: 10px; }
+/* a tiny coordinate readout */
+.rt-read { font: 500 9.5px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .1em; white-space: nowrap; opacity: .65; }
