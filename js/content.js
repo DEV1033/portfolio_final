@@ -234,6 +234,8 @@ window.CONTENT = {
     playground: [
       { src: 'assets/media/normal/iphone16-focus.mp4', poster: 'assets/media/normal/iphone16-focus-poster.webp', name: 'Memory stamps', desc: 'Hold-to-delete on iPhone 16', year: '2026' },
       { src: 'assets/media/normal/ai-orb.mp4', poster: 'assets/media/normal/ai-orb-poster.webp', name: 'AI orb', desc: 'A living, breathing assistant orb', year: '2026' },
+      { src: 'assets/media/normal/blue-blob.mp4', poster: 'assets/media/normal/blue-blob-poster.webp', name: 'Blob tracking', desc: 'Blue blobs tagged and tracked live', year: '2026' },
+      { src: 'assets/media/normal/hero-cursor-focus.mp4', poster: 'assets/media/normal/hero-cursor-focus-poster.webp', name: 'Cursor focus', desc: 'Particle hero that reveals where you point', year: '2026' },
       { src: 'assets/media/motion-2.mp4', name: 'Subscription order', desc: 'Order details flow', year: '' },
       { src: 'assets/media/normal/labyrinth-balls.mp4', poster: 'assets/media/normal/labyrinth-balls-poster.webp', name: 'Labyrinth balls', desc: '3D wooden maze with rolling balls', year: '2026', href: 'https://put-the-balls.vercel.app/' },
     ],
