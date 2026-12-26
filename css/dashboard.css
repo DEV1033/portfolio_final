@@ -149,6 +149,7 @@
 @container (max-width: 600px) {
   .hero-bar { font-size: 13.5px; }
   .hero-cta { margin-top: 32px; }
+  .dash .hero h1 { font-size: 24px; line-height: 1.25; }
 }
 
 /* ── hero dashboard: my GitHub as a SaaS app screenshot (js/ghdash.js) ── */
@@ -479,6 +480,11 @@ html.lb-on, html.lb-on body { overflow: hidden; }
   .menu-btn { padding: 8px; display: grid; place-items: center; }
   .menu-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
   .dash .sep { margin-inline: calc(50% - 50vw); }
+  /* phones and tablets: no bar; js/hero.js moves the menu button beside the hero's sound bars */
+  .dash .top, .dash .top.scrolled { justify-content: flex-end; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+  .dash .top .brand { display: none; }
+  .dash .hero .menu-btn { width: 34px; height: 34px; padding: 0; border-radius: 0; color: #fff; background: none; box-shadow: none; }
+  .dash .hero .menu-btn:hover { background: none; color: #fff; opacity: .8; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dash .shell, .side, .side-nav .pill, .scrim { transition: none; }

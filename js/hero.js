@@ -41,4 +41,15 @@
     new MutationObserver(sync).observe(side, { attributes: true, attributeFilter: ['aria-pressed'] });
     sync();
   } else btn.hidden = true;
+
+  // ── phones and tablets: the menu button sits beside the sound bars, as a plain white icon ──
+  const menu = document.querySelector('.menu-btn');
+  const top = document.querySelector('.top');
+  const right = hero.querySelector('.hero-right');
+  if (menu && top && right) {
+    const mq = matchMedia('(max-width: 999px)');
+    const place = () => (mq.matches ? right.append(menu) : top.append(menu));
+    mq.addEventListener('change', place);
+    place();
+  }
 })();
