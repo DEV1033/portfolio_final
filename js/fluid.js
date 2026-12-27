@@ -72,40 +72,38 @@
     frame(performance.now());
   }
 
-  // ── hero: the footer's palette (black, blue, orange, yellow) as soft diagonal bands, rolling slowly ──
+  // ── one glowing horizon, used by both the hero and the footer: yellow-orange rim,
+  //    blue haze rising into a black sky, dark ground below ──
+  const HORIZON = [
+    [-1.00, [2, 3, 8]], [-0.20, [5, 9, 22]], [-0.04, [60, 40, 40]], [0.00, [255, 214, 120]],
+    [0.05, [255, 150, 40]], [0.16, [255, 88, 22]], [0.34, [40, 120, 255]], [0.70, [12, 44, 130]],
+    [1.20, [4, 10, 30]], [2.00, [2, 4, 10]],
+  ];
+  // at: how far down the rim sits (0 top → 1 bottom); band: how tall the glow is, as a share of the height
+  const horizon = (at, band) => (x, y, t, W, H) => {
+    const bigR = W * 2.6;                                  // the planet's radius: a wide, gentle curve
+    const cx = W * (0.5 + 0.03 * Math.sin(t * 0.11));      // the curve sways a touch side to side
+    const cy = H * (at + 0.01 * Math.sin(t * 0.17)) + bigR;
+    return (Math.hypot(x - cx, y - cy) - bigR) / (H * band);
+  };
+
+  // ── hero: the rim glows just above the GitHub dashboard; the headline sits in the sky ──
   const heroBg = document.querySelector('main .hero .hero-bg');
   fluid({
     host: heroBg,
     canvas: heroBg?.querySelector('.hero-fluid'),
-    lo: 0, hi: 1.6, flow: 1.6,
-    stops: [
-      [0.00, [3, 6, 16]], [0.34, [8, 34, 110]], [0.62, [30, 112, 255]], [0.82, [255, 92, 18]],
-      [0.88, [255, 168, 48]], [0.94, [255, 104, 22]], [1.10, [36, 120, 255]], [1.36, [10, 40, 120]],
-      [1.60, [3, 6, 16]],
-    ],
-    value: (x, y, t, W, H) => {
-      const u = x / W, v = y / H;
-      // steeper waves make the warm streaks thinner, so most of the hero stays deep blue
-      return 0.62 + 0.7 * Math.sin(u * 3.2 - v * 2.2 + t * 0.18) + 0.45 * Math.sin(v * 4.0 + u * 1.5 - t * 0.12);
-    },
+    lo: -1, hi: 2,
+    stops: HORIZON,
+    value: horizon(0.5, 0.34),
   });
 
-  // ── footer: a glowing horizon (yellow-orange rim, blue haze, black sky, dark ground) ──
+  // ── footer: the rim sits low; the links sit in the dark sky above it ──
   const foot = document.querySelector('.ft');
   fluid({
     host: foot,
     canvas: foot?.querySelector('.ft-field'),
     lo: -1, hi: 2,
-    stops: [
-      [-1.00, [2, 3, 8]], [-0.20, [5, 9, 22]], [-0.04, [60, 40, 40]], [0.00, [255, 214, 120]],
-      [0.05, [255, 150, 40]], [0.16, [255, 88, 22]], [0.34, [40, 120, 255]], [0.70, [12, 44, 130]],
-      [1.20, [4, 10, 30]], [2.00, [2, 4, 10]],
-    ],
-    value: (x, y, t, W, H) => {
-      const bigR = W * 2.6;                                  // the planet's radius: a wide, gentle curve
-      const cx = W * (0.5 + 0.03 * Math.sin(t * 0.11));      // the curve sways a touch side to side
-      const cy = H * (0.8 + 0.01 * Math.sin(t * 0.17)) + bigR;   // low: the links sit in the dark sky above it
-      return (Math.hypot(x - cx, y - cy) - bigR) / (H * 0.42);
-    },
+    stops: HORIZON,
+    value: horizon(0.8, 0.42),
   });
 })();
