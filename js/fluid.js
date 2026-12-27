@@ -94,7 +94,8 @@
     canvas: heroBg?.querySelector('.hero-fluid'),
     lo: -1, hi: 2,
     stops: HORIZON,
-    value: horizon(0.5, 0.34),
+    // on a tall phone screen the horizon sits low, so the colour fills the whole screen
+    value: ((wide, tall) => (x, y, t, W, H) => (H > W ? tall : wide)(x, y, t, W, H))(horizon(0.5, 0.34), horizon(0.97, 0.55)),
   });
 
   // ── footer: the rim sits low; the links sit in the dark sky above it ──

@@ -147,8 +147,8 @@
   .hero-cta { margin-top: 32px; }
   .dash .hero h1 { font-size: 24px; line-height: 1.25; }
   .hero-dash { display: none; }  /* no GitHub dashboard on phones */
-  .dash .hero { padding-bottom: 170px; }  /* room for the clouds below the button */
-  .hero-clouds { height: 190px; }
+  .dash .hero { height: calc(100svh + 44px); min-height: 560px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 120px var(--pad) 60px; }  /* the whole hero fits one phone screen (it starts 44px above the top) */
+  .hero-clouds { display: none; }  /* no clouds on phones */
 }
 
 /* ── hero dashboard: my GitHub as a SaaS app screenshot (js/ghdash.js) ── */
