@@ -207,6 +207,31 @@ window.CONTENT = {
     role: 'Product designer',
     // hero: **bold** = name, __text__ = underlined with a squiggle
     heroTitle: 'An engineer turned into designer and loves building stuff.',
+    // the About book: left page is the CV side, right page is a desk of things about me
+    about: {
+      name: 'Dev Chaudhary',
+      role: 'Product Designer',
+      circled: 'engineer → designer',
+      timeline: [
+        { name: 'Easycomm Innovations', when: '2026 – Now' },
+        { name: 'Goodspace AI', when: '2026' },
+        { name: 'Freelance · Stealth', when: '2025' },
+        { name: 'GeeksforGeeks', when: '2024 – 2025' },
+      ],
+      contact: [
+        { label: 'linkedin.com/in/dev-chaudhary', href: 'https://www.linkedin.com/in/dev-chaudhary-7983a822a' },
+        { label: '@iamdc5203', href: 'https://www.instagram.com/iamdc5203/' },
+        { label: 'India · IST' },
+      ],
+      intro: "Hii, I'm Dev. An engineer who turned into a product designer, and still loves building the things I design. Lately I'm exploring the line between tech and design (tbh it's fun tho).",
+      cta: { label: 'See my work', href: '#work' },
+      cards: [
+        { title: '@iamdc5203', src: 'assets/media/normal/about-me.webp', alt: 'Dev, taking a mirror selfie', href: 'https://www.instagram.com/iamdc5203/' },
+        { title: 'Gym', src: 'assets/media/normal/about-gym.webp', alt: 'Dev at the gym' },
+        { title: 'Late walks', src: 'assets/media/normal/about-walk.webp', alt: 'Dev out on an evening walk' },
+        { title: 'Gaming · play me', pixel: 'assets/media/normal/hero-head.png', alt: 'Dev as a pixel character', href: 'game.html', hot: true },
+      ],
+    },
     heroSub: "Hii, I am **Dev**. An engineer turned into __Product Designer__ and loves __designing experiences__. Currently exploring the line between __tech and design__ (tbh it's fun tho).",
     place: 'india', tz: 'Asia/Kolkata',
     intro: [
@@ -239,6 +264,18 @@ window.CONTENT = {
       { src: 'assets/media/motion-2.mp4', name: 'Subscription order', desc: 'Order details flow', year: '' },
       { src: 'assets/media/normal/labyrinth-balls.mp4', poster: 'assets/media/normal/labyrinth-balls-poster.webp', name: 'Labyrinth balls', desc: '3D wooden maze with rolling balls', year: '2026', href: 'https://put-the-balls.vercel.app/' },
     ],
+    // a short tag on the right of each tool's card
+    toolKinds: { Figma: 'Design', Claude: 'AI', Gemini: 'AI', LottieFiles: 'Motion', Framer: 'Web', 'VS Code': 'Code', GitHub: 'Code' },
+    // one line under each tool's name in the tools list
+    toolNotes: {
+      Figma: 'Interface design and prototyping',
+      Claude: 'My AI pair for thinking, writing and code',
+      Gemini: 'Research and quick explorations',
+      LottieFiles: 'Lightweight motion for products',
+      Framer: 'Interactive sites and high-fidelity prototypes',
+      'VS Code': 'Building and tweaking front-end code',
+      GitHub: 'Version control for my side projects',
+    },
     // tools grid: name → website for the logo
     tools: {
       Figma: 'figma.com', Claude: 'claude.ai', Gemini: 'gemini.google.com', LottieFiles: 'lottiefiles.com',

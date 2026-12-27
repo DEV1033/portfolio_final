@@ -10,6 +10,7 @@
 
   // line icons for the sections, matched on the section's label
   const ICONS = {
+    about: '<path d="M10 5.5C8.5 4.3 6 3.8 3 4v11.5c3-.2 5.5.3 7 1.5 1.5-1.2 4-1.7 7-1.5V4c-3-.2-5.5.3-7 1.5zM10 5.5V17"/>',
     intro: '<circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.8-3.2 3.2-5 6.2-5s5.4 1.8 6.2 5"/>',
     github: '<path d="M7 6 3 10l4 4M13 6l4 4-4 4"/>',
     experience: '<rect x="3" y="6" width="14" height="10.5" rx="2"/><path d="M7.5 6V4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V6M3 11h14"/>',
@@ -31,7 +32,7 @@
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   // the sections, in page order: the hero, every main section, then the Polaroid
-  const targets = [...document.querySelectorAll('main .hero, main section, #polaroid')].map(el => {
+  const targets = [...document.querySelectorAll('main .hero, main section, #polaroid, footer.ft')].map(el => {
     const name = el.matches('.hero') ? 'Intro' : title(el.querySelector('.label')?.textContent.trim() || 'Section');
     if (!el.id) el.id = el.matches('.hero') ? 'intro' : slug(name);
     return { el, name };
@@ -72,8 +73,8 @@
     if (max > 0 && scrollY >= max - 4) i = targets.length - 1;   // at the very bottom, the last one
     setActive(i);
     const p = max > 0 ? Math.min(1, scrollY / max) : 0;
-    pct.textContent = `${Math.round(p * 100)}%`;
-    bar.style.transform = `scaleX(${p})`;
+    if (pct) pct.textContent = `${Math.round(p * 100)}%`;
+    if (bar) bar.style.transform = `scaleX(${p})`;
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener('scroll', queue, { passive: true });

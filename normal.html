@@ -15,7 +15,7 @@
   <link rel="preload" as="image" href="assets/media/dev-avatar.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/pixel-ui.css">
   <link rel="stylesheet" href="css/normal.css">
-  <link rel="stylesheet" href="css/dashboard.css?v=62">
+  <link rel="stylesheet" href="css/dashboard.css?v=119">
 </head>
 <body class="dash">
   <!-- sound welcome: in the page itself so it shows the moment the page paints; js/soundgate.js wires it up -->
@@ -46,19 +46,7 @@
       </div>
       <p class="side-cap t">Sections</p>
       <nav class="side-nav" aria-label="Sections"></nav>
-      <hr class="side-rule">
-      <nav class="side-links" aria-label="Elsewhere">
-        <a href="https://www.linkedin.com/in/dev-chaudhary-7983a822a" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://www.instagram.com/iamdc5203/" target="_blank" rel="noopener">instagram</a>
-        <a href="https://dribbble.com/DevChaudhary523" target="_blank" rel="noopener">dribbble</a>
-        <a href="https://github.com/DEV1033" target="_blank" rel="noopener">github</a>
-        <a href="resume.pdf" target="_blank" rel="noopener">resume</a>
-      </nav>
       <div class="side-foot">
-        <div class="side-progress" title="How far you've scrolled">
-          <span class="t">Read</span><b id="read-pct">0%</b>
-          <i><em id="read-bar"></em></i>
-        </div>
         <button class="side-btn" type="button" id="sound-btn" aria-pressed="true" title="Sound  M">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3z"/><path class="on" d="M13.5 7a4 4 0 0 1 0 6M15.5 5a7 7 0 0 1 0 10"/><path class="off" d="M13.5 8l4 4M17.5 8l-4 4"/></svg>
           <span class="t">Sound <em>on</em></span><kbd class="t">M</kbd>
@@ -85,11 +73,12 @@
       <!-- built from js/content.js by js/normal.js -->
     </main>
 
-    <footer>
-      <div class="foot">
-        <p>Designed &amp; built by Dev, with a little help from Claude.</p>
-        <a class="pixel-btn" href="game.html">▶ Enter game mode</a>
-      </div>
+    <footer class="ft" id="contact" aria-label="Footer">
+      <canvas class="ft-field" aria-hidden="true"></canvas>
+      <i class="ft-grain" aria-hidden="true"></i>
+      <p class="ft-tl">Taste is the new moat</p>
+      <!-- the footer columns are built from js/content.js by js/normal.js -->
+      <div class="ft-body"></div>
     </footer>
   </div>
     </div>
@@ -103,18 +92,21 @@
     </div>
   </div>
 
-  <script src="js/content.js?v=68"></script>
+  <script src="js/content.js?v=82"></script>
   <script src="js/github.js"></script>
   <script src="js/panels.js"></script>
-  <script src="js/normal.js?v=63"></script>
+  <script src="js/normal.js?v=91"></script>
   <script src="js/playpop.js?v=45"></script>
-  <script src="js/hero.js?v=53"></script>
+  <script src="js/hero.js?v=54"></script>
   <script src="js/ghdash.js"></script>
   <script src="js/experience.js"></script>
-  <script src="js/hang.js"></script>
+  <script src="js/hang.js?v=75"></script>
+  <script src="js/dither.js?v=88"></script>
+  <script src="js/fluid.js?v=8"></script>
   <!-- background ambience (the old scroll/click sounds, js/sounds.js, are switched off) -->
   <script src="js/ambient.js?v=60"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="js/uisfx.js?v=3"></script>
+  <script src="js/dashboard.js?v=71"></script>
   <script src="js/reticle.js?v=58"></script>
   <script src="js/soundgate.js?v=62"></script>
 </body>

@@ -30,7 +30,7 @@
   function hero() {
     const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<u>$1</u>');
     return `<div class="hero">
-      <div class="hero-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="bp"></i><span class="hero-clouds">${'<b></b>'.repeat(8)}</span></div>
+      <div class="hero-bg" aria-hidden="true"><canvas class="hero-fluid"></canvas><span class="hero-clouds">${'<b></b>'.repeat(8)}</span></div>
       <div class="hero-bar">
         <span class="hero-time" data-tz="${esc(N.tz || '')}"></span>
         <span class="hero-right">${esc(N.place || '')}<button class="hero-sound" type="button" aria-label="Background sound on or off" aria-pressed="true"><i></i><i></i><i></i><i></i><i></i></button></span>
@@ -95,6 +95,32 @@
   // ── recent work: big media cards; each opens the game's pixel pop-up with the full case study ──
   const openBtn = (key, label) => `<button class="pixel-btn" data-open="${esc(key)}">▶ ${esc(label)}</button>`;
   const meta = (key, label) => `<div class="card-meta"><span>${esc(C[key].subtitle || '')}</span>${openBtn(key, label)}</div>`;
+  // ── about: a big intro card (notched like a ticket) beside a 2×2 grid of photo cards ──
+  function about() {
+    const A = N.about;
+    if (!A) return '';
+    const rows = A.timeline.map(t => `<li><span>${esc(t.name)}</span><em>${esc(t.when)}</em></li>`).join('');
+    const contact = A.contact.filter(c => c.href).map(c => `<a href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join('');
+    const cards = A.cards.map(c => {
+      const open = c.href ? `a href="${esc(c.href)}"${/^https?:/.test(c.href) ? ' target="_blank" rel="noopener"' : ''}` : 'div';
+      const media = c.pixel
+        ? `<img class="ab-pixel" src="${esc(c.pixel)}" alt="${esc(c.alt)}" loading="lazy">`
+        : `<img src="${esc(c.src)}" alt="${esc(c.alt)}" loading="lazy">`;
+      return `<${open} class="ab-card${c.hot ? ' hot' : ''}"><b>${esc(c.title)}</b><span class="ab-media">${media}</span></${c.href ? 'a' : 'div'}>`;
+    }).join('');
+    return `<section class="reveal" id="about"><h2 class="label">ABOUT</h2><p class="sec-lead">A few things about me, past the work.</p>
+      <div class="ab">
+        <div class="ab-frame"><div class="ab-intro">
+          <h3>${esc(A.name)}</h3>
+          <div class="ab-role"><span class="ab-tag">${esc(A.role)}</span><span class="ab-circled">${esc(A.circled)}<svg viewBox="0 0 160 52" preserveAspectRatio="none" aria-hidden="true"><path d="M150 18C138 4 40 2 14 14S8 46 62 48s92-8 92-24c0-9-16-14-30-16"/></svg></span></div>
+          <p class="ab-text">${esc(A.intro)}</p>
+          <ul class="ab-time">${rows}</ul>
+          <div class="ab-links"><a class="ab-cta" href="${esc(A.cta.href)}">${esc(A.cta.label)}</a>${contact}</div>
+        </div></div>
+        <div class="ab-grid">${cards}</div>
+      </div></section>`;
+  }
+
   function work() {
     const cards = N.work.map(w => {
       if (w.panel) {
@@ -145,25 +171,19 @@
   function kindWords() {
     const q = sec('ideas', 'quotes');
     if (!q) return '';
-    const n = q.items.length, tilt = [-2.4, 1.8, -1.3, 2.2];
-    // binder clip: two wire handles pinch the line, black jaw bites the paper
-    const clip = `<svg class="hang-clip" viewBox="0 0 46 46" aria-hidden="true">
-      <path class="h2" d="M15 24V9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v15"/>
-      <path class="h1" d="M11 24V7a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v17"/>
-      <path class="jaw" d="M7 22h32l3 21H4z"/><path class="shine" d="M10 26h26"/></svg>`;
-    const cards = q.items.map((it, i) => `<div class="hang-item" role="listitem" style="--t:${((i + .5) / n).toFixed(3)};--i:${i}" data-tilt="${tilt[i % 4]}">
-      <div class="hang-swing" style="transform:rotate(${tilt[i % 4]}deg)">${clip}
-        <figure class="quote">
+    // each note is a shiny blue postage stamp; js/hang.js tilts it under the pointer (or the phone's gyroscope)
+    // and opens long notes in a pop-up
+    const cards = q.items.map(it => `<li class="kw-stamp">
+        <div class="kw-paper"><figure class="quote kw-inner">
           <div class="quote-body">${it.text.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('')}</div>
           <button class="quote-more" type="button" hidden>Read more</button>
-          <figcaption><span class="initials" style="background:${colorFor(it.name)}">${esc(initials(it.name))}</span>
+          <figcaption>
             <span><b>${esc(it.name)}</b><small>${esc(it.org)}</small></span></figcaption>
-        </figure>
-      </div></div>`).join('');
-    return section('KIND WORDS', `<p class="lede">Notes from people I've worked with. Give them a nudge.</p>
-      <div class="hang"><div class="hang-track" role="list" style="--n:${n}">
-        <svg class="hang-wire" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q500 34 1000 6"/></svg>
-        ${cards}</div></div>`);
+        <i class="kw-holo" aria-hidden="true"></i><i class="kw-glare" aria-hidden="true"></i>
+        </figure></div>
+      </li>`).join('');
+    return section('KIND WORDS', `<p class="lede">Notes from people I've worked with.</p>
+      <ul class="kw">${cards}</ul>`);
   }
 
   // ── running (health-style stats row + photos) ──
@@ -179,28 +199,59 @@
 
   // ── tools (like a brands wall) ──
   function tools() {
-    const tiles = Object.entries(N.tools).map(([name, domain]) =>
-      `<div class="tool"><img src="${favicon(domain)}" alt="" loading="lazy">${esc(name)}</div>`).join('');
+    // a centred column of cards on a black-to-blue band: logo, name, what I use it for, and a tag
+    const notes = N.toolNotes || {}, kinds = N.toolKinds || {};
+    const rows = Object.entries(N.tools).map(([name, domain]) =>
+      `<li class="tool-row"><span class="tool-logo"><img src="${favicon(domain)}" alt="" loading="lazy"></span>
+        <span class="tool-text"><b>${esc(name)}</b>${notes[name] ? `<small>${esc(notes[name])}</small>` : ''}</span>
+        ${kinds[name] ? `<span class="tool-kind">${esc(kinds[name])}</span>` : ''}</li>`).join('');
     const practice = (C.skills.sections.find(s => s.title === 'Practice') || {}).items || [];
-    return section('TOOLS I USE', `<div class="tools">${tiles}</div>
-      ${practice.length ? `<p class="practice">Day to day: ${practice.map(esc).join(' · ')}.</p>` : ''}`);
+    return `<section class="reveal tools-band" id="tools"><h2 class="label tools-title">Tools I use</h2>
+      <p class="tools-sub">The kit I reach for every day, from first sketch to shipped code.</p>
+      <ul class="tool-list">${rows}</ul>
+      ${practice.length ? `<p class="practice">Day to day: ${practice.map(esc).join(' · ')}.</p>` : ''}</section>`;
   }
 
   // ── contact ──
-  function contact() {
+  // ── footer: my name, then Navigate / Socials / More columns and a bottom bar ──
+  function footer() {
     const links = sec('contact', 'links')?.items || [];
     const domains = { LinkedIn: 'linkedin.com', Instagram: 'instagram.com', Dribbble: 'dribbble.com', GitHub: 'github.com' };
-    const rows = links.map(l => `<a class="row" href="${esc(l.href)}" target="_blank" rel="noopener">
-      <span class="who">${logo(l.label, domains[l.label])}<b>${esc(l.label)}</b></span>
-      <span class="what">${esc(l.note || '')}</span>
-      <span class="when">↗</span>
-    </a>`).join('');
-    const body = sec('contact', 'text')?.body || '';
-    return section('SAY HELLO', `<p class="lede">${esc(body)}</p><div class="rows">${rows}</div>`, 'contact');
+    const nav = [['Intro', '#intro'], ['Selected works', '#work'], ['Playground', '#playground'], ['About', '#about'], ['Kind words', '#kind-words'], ['Tools I use', '#tools']]
+      .map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('');
+    const socials = links.map(l => `<li><a href="${esc(l.href)}" target="_blank" rel="noopener"><img src="${favicon(domains[l.label])}" alt="" width="16" height="16" loading="lazy">${esc(l.label)}<span class="ft-arrow" aria-hidden="true">↗</span></a></li>`).join('');
+    return `<h2 class="label ft-vh">SAY HELLO</h2>
+      <div class="ft-top">
+        <div class="ft-pitch">
+          <p class="ft-big">Dev Chaudhary</p>
+          <p class="ft-text">Somewhere between tech and design.</p>
+        </div>
+        <nav class="ft-col" aria-label="Pages"><h3>Navigate</h3><ul>${nav}</ul></nav>
+        <div class="ft-col"><h3>Socials</h3><ul>${socials}</ul></div>
+        <div class="ft-col"><h3>More</h3><ul>
+          <li><a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="ft-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="game.html">Game mode</a></li>
+          <li><a href="#main" class="ft-top-link">Back to top ↑</a></li>
+        </ul></div>
+      </div>
+      <div class="ft-bar">
+        <span>© ${new Date().getFullYear()} Dev Chaudhary</span>
+        <span>India · <time class="ft-clock"></time></span>
+      </div>`;
   }
 
   // sections follow one another with plain white space between them
-  main.innerHTML = hero() + [/* experience() is hidden for now */ work(), motion(), kindWords(), /* running() is hidden for now */ tools(), contact()].filter(Boolean).join('');
+  main.innerHTML = hero() + [/* experience() is hidden for now */ work(), motion(), about(), kindWords(), /* running() is hidden for now */ tools()].filter(Boolean).join('');
+  const ftBody = document.querySelector('.ft-body');
+  if (ftBody) {
+    ftBody.innerHTML = footer();
+    // the bottom bar's clock, in my time zone
+    const clock = ftBody.querySelector('.ft-clock');
+    const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: N.tz || 'Asia/Kolkata' });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick(); setInterval(tick, 15000);
+    ftBody.querySelector('.ft-top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
 
   // ── pixel pop-up (js/panels.js builds it, css/pixel-ui.css styles it) ──────
   const panel = document.getElementById('panel');
