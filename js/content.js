@@ -228,7 +228,7 @@ window.CONTENT = {
       cards: [
         { title: '@iamdc5203', src: 'assets/media/normal/about-me.webp', alt: 'Dev, taking a mirror selfie', href: 'https://www.instagram.com/iamdc5203/' },
         { title: 'Gym', src: 'assets/media/normal/about-gym.webp', alt: 'Dev at the gym' },
-        { title: 'Late walks', src: 'assets/media/normal/about-walk.webp', alt: 'Dev out on an evening walk' },
+        { title: 'Running', src: 'assets/media/marathon.webp', alt: 'Dev showing a finisher medal at the ISA Marathon 2026' },
         { title: 'Gaming · play me', pixel: 'assets/media/normal/hero-head.png', alt: 'Dev as a pixel character', href: 'game.html', hot: true },
       ],
     },
