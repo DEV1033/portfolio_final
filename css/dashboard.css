@@ -359,7 +359,7 @@ a.play-end:hover { color: #2a5d93; }
 .lb-x { position: fixed; top: 20px; right: 20px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: rgba(255, 255, 255, .12); color: #fff; font: 300 28px/1 'Geist', system-ui, sans-serif; cursor: pointer; transition: background .2s; }
 .lb-x:hover { background: rgba(255, 255, 255, .22); }
 .lb-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-html.lb-on, html.lb-on body { overflow: hidden; }
+html.lb-on { overflow: hidden; }  /* only the root: locking body too pushes the sticky sidebar off screen */
 .dash main section, .dash .hero, .dash #polaroid { scroll-margin-top: 28px; }
 /* white space between sections (the striped separators are gone); the tools band brings its own fade */
 .dash main section + section { margin-top: clamp(80px, 9vw, 128px); }
@@ -764,3 +764,48 @@ a.ab-card:hover .ab-media img, div.ab-card:hover .ab-media img { transform: scal
   .ft-tl, .ft-tr { font-size: 15px; max-width: 46%; }
 }
 @media (prefers-reduced-motion: reduce) { .ft-grain { animation: none; } }
+
+/* playground: a tiny "View all" button beside the heading line; the first 4 clips show until it is pressed */
+.dash .sec-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -8px 0 32px; }
+.dash .sec-row .sec-lead { margin: 0; }
+.view-all { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 0; background: #1a5cff; color: #fff; font: 500 14px/1 'Geist', system-ui, sans-serif; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 4px 14px rgba(26, 92, 255, .28); transition: background .2s, transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; }
+.view-all::after { content: "\2192"; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.view-all[aria-expanded="true"]::after { content: "\2191"; }
+.view-all:hover { background: #0f4ae0; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(26, 92, 255, .36); }
+.view-all:hover::after { transform: translateX(3px); }
+.view-all[aria-expanded="true"]:hover::after { transform: translateY(-2px); }
+.view-all:focus-visible { outline: 2px solid #1a5cff; outline-offset: 3px; }
+.dash .motion.is-short > .play:nth-child(n+5) { display: none; }
+
+/* ════ "View all": every clip on an endless white canvas you drag around (js/yard.js) ════ */
+html.yard-on { overflow: hidden; }
+.yard { position: fixed; inset: 0; z-index: 950; overflow: hidden; background-color: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  background-image: radial-gradient(circle, #dfe3ec 1px, transparent 1.4px); background-size: 28px 28px; font-family: 'Geist', system-ui, sans-serif; }
+.yard.is-dragging { cursor: grabbing; }
+.yard.is-dragging .play-media { pointer-events: none; }
+.yard-world { position: absolute; inset: 0; }
+.yard-node { position: absolute; left: 0; top: 0; will-change: transform; }
+.yard-title { width: min(440px, 80vw); text-align: center; pointer-events: none; }
+.yard-title .label { display: inline-block; margin: 0 0 18px; padding: 6px 10px; background: #f0f0f2; font: 500 12px/1.2 'Geist', system-ui, sans-serif; letter-spacing: .12em; color: #6b7280; }
+.yard-title h2 { margin: 0; font: 400 clamp(30px, 4vw, 46px)/1.1 'Playfair Display', Georgia, serif; letter-spacing: -.015em; color: #0b0d12; text-wrap: balance; }
+.yard-sub { margin: 16px 0 0; font-size: 14px; color: #8a909c; }
+.yard-item .play { margin: 0; }
+.yard-item .play-media { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.yard-item video, .yard-item img { display: block; width: auto; max-width: none; background: #f0f0f2; box-shadow: 0 10px 30px rgba(12, 20, 40, .10); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.yard-item .play-media:hover video, .yard-item .play-media:hover img { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(12, 20, 40, .16); }
+.yard-item figcaption { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; font-size: 13.5px; white-space: nowrap; }
+.yard-item figcaption b { font-weight: 500; color: #0b0d12; }
+.yard-item .play-desc { color: #8a909c; overflow: hidden; text-overflow: ellipsis; }
+.yard-item .play-end, .yard-item .play-what { display: none; }
+.yard-x { position: absolute; top: 20px; right: 20px; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #e3e6ee; border-radius: 0; background: #fff; color: #0b0d12; font: 300 28px/1 'Geist', system-ui, sans-serif; cursor: pointer; transition: background .2s, border-color .2s; }
+.yard-x:hover { background: #eaf2ff; border-color: #1a5cff; }
+.yard-x:focus-visible { outline: 2px solid #1a5cff; outline-offset: 2px; }
+.yard-hint { position: absolute; left: 50%; bottom: 20px; margin: 0; transform: translateX(-50%); padding: 7px 12px; background: #0b0d12; color: #fff; font-size: 12.5px; letter-spacing: -.01em; pointer-events: none; animation: yard-hint 4s 1s ease forwards; }
+@keyframes yard-hint { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 640px) { .yard-item figcaption { font-size: 12px; } .yard-item .play-desc { display: none; } }
+/* desktop: the canvas fills the area beside the sidebar, so the sidebar stays put */
+@media (min-width: 1000px) { .yard { left: var(--side-w); transition: left .3s cubic-bezier(.2, .8, .2, 1); } html.yard-on .lb { left: var(--side-w); } }
+/* the pop-up over the canvas: a line on what the clip shows */
+.lb-cap { flex-wrap: wrap; }
+.play-what { display: none; }
+.lb-cap .play-what { display: block; order: 9; flex-basis: 100%; margin-top: 2px; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .8); }

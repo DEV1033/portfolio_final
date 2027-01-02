@@ -160,12 +160,15 @@
     if (!clips.length) return '';
     const items = clips.map(c => `<figure class="play">
         <button class="play-media" type="button" aria-label="Open ${esc(c.name)} larger"><video src="${esc(lite(c.src))}" poster="${esc(c.poster || posterFor(c.src))}" muted loop playsinline preload="none" data-autoplay></video></button>
-        <figcaption><b>${esc(c.name)}</b><span class="play-desc">${esc(c.desc || '')}</span>${c.href
+        <figcaption><b>${esc(c.name)}</b><span class="play-desc">${esc(c.desc || '')}</span><span class="play-what">${esc(c.what || '')}</span>${c.href
           ? `<a class="play-end" href="${esc(c.href)}" target="_blank" rel="noopener">Visit</a>`
           : `<span class="play-end">${esc(c.year || '')}</span>`}</figcaption>
       </figure>`).join('');
-    return `<section class="reveal" id="playground"><h2 class="label">PLAYGROUND</h2><p class="sec-lead">Small interactions and motion studies, mostly made for fun.</p>
-      <div class="motion">${items}</div></section>`;
+    // the first 4 clips show here; "View all" opens every clip on a draggable canvas (js/yard.js)
+    const all = clips.length + (N.yardMore || []).length, more = all > 4;
+    return `<section class="reveal" id="playground"><h2 class="label">PLAYGROUND</h2><div class="sec-row"><p class="sec-lead">Small interactions and motion studies, mostly made for fun.</p>${more
+        ? `<button class="view-all" type="button" aria-haspopup="dialog">View all (${all})</button>` : ''}</div>
+      <div class="motion${more ? ' is-short' : ''}" id="play-grid">${items}</div></section>`;
   }
   // ── kind words ──
   function kindWords() {
@@ -283,6 +286,8 @@
     if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPanel(card.dataset.open); }
   });
   main.addEventListener('click', e => {
+    const va = e.target.closest('.view-all');
+    if (va) { window.Yard?.open(va); return; }
     const t = e.target.closest('[data-open]');
     if (t) openPanel(t.dataset.open);
   });
