@@ -239,7 +239,6 @@
       </div>
       <div class="ft-bar">
         <span>© ${new Date().getFullYear()} Dev Chaudhary</span>
-        <div class="ft-badge" data-bestportfolio-badge></div><!-- the BestPortfolio strip lands here (live site only) -->
         <span>India · <time class="ft-clock"></time></span>
       </div>`;
   }
