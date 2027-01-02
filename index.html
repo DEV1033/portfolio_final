@@ -30,6 +30,7 @@
       -webkit-mask-image: radial-gradient(ellipse 70% 90% at 50% 30%, #000 35%, transparent 80%);
       mask-image: radial-gradient(ellipse 70% 90% at 50% 30%, #000 35%, transparent 80%);
     }
+    .bp-slot { display: flex; justify-content: center; margin: 16px 0 8px; }
     .choose { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
     .choose .page { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 860px; }
     .welcome { margin: auto 0; padding: 48px 0 24px; }
@@ -123,6 +124,7 @@
         </a>
       </div>
       <p class="note">You can switch modes any time.</p>
+      <div class="bp-slot" data-bestportfolio-badge></div><!-- the BestPortfolio strip lands here (live site only) -->
     </main>
   </div>
 
@@ -166,5 +168,7 @@
       sheet.onload = () => requestAnimationFrame(frame);
     })();
   </script>
+  <!-- BestPortfolio badge (shows only on the registered live site) -->
+  <script async src="https://bestportfolio.in/badge.js" data-portfolio="dev-chaudhary" data-theme="auto"></script>
 </body>
 </html>
